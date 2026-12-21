@@ -1,7 +1,7 @@
 import path from "node:path";
 
 import { globSync } from "glob";
-import sass from "sass";
+import * as sass from "sass";
 import { describe, expect, test } from "vitest";
 
 const tests = globSync(path.join(__dirname, "./tests/**.scss")).filter(
