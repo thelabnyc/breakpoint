@@ -47,7 +47,7 @@ $Memo-Exists: meta.function-exists(memo-get) and meta.function-exists(memo-set);
         context.$private-breakpoint-query-count: 0;
 
         // Test to see if it's a comma-separated list
-        $or-list: if(list.separator($query) == "comma", true, false);
+        $or-list: list.separator($query) == "comma";
 
         @if (
             $or-list ==
@@ -77,8 +77,10 @@ $Memo-Exists: meta.function-exists(memo-get) and meta.function-exists(memo-set);
             } @else {
                 $query-string: "";
                 @for $i from 1 through $length {
+                    @if $i > 1 {
+                        $query-string: $query-string + ", ";
+                    }
                     $query-string: $query-string +
-                        if($i == 1, "", ", ") +
                         breakpoint-parse(list.nth($query, $i));
                 }
             }
